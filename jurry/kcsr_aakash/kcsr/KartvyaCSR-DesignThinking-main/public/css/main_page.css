@@ -1,0 +1,527 @@
+:root {
+    --primary-color: #2b6cb0;
+    --secondary-color: #38a169;
+    --dark-color: #000000;
+    --light-color: #f7fafc;
+    --success-color: #38a169;
+    --warning-color: #f6e05e;
+}
+
+/* Reset global margins and paddings */
+body,
+html {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* General Styles */
+body {
+    font-family: 'Poppins', sans-serif;
+    color: var(--dark-color);
+}
+
+/* Hero Section - Reduce height for equal spacing */
+.hero-section {
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    margin-top: 100px;
+    /* Keep existing top spacing */
+    margin-bottom: 40px;
+    /* Reduce from 100px to 40px */
+    position: relative;
+    height: 60vh;
+    /* Change from min-vh-100 to fixed height */
+    min-height: 500px;
+    /* Ensure minimum height for content readability */
+    max-height: 700px;
+    /* Prevent it from being too tall on large screens */
+}
+
+/* Hero Section - Force height override with higher specificity */
+.hero-section.min-vh-100 {
+    min-height: 60vh !important;
+    /* Override Bootstrap's min-vh-100 */
+    height: 60vh !important;
+    /* Set fixed height */
+    max-height: 700px !important;
+    /* Prevent too tall on large screens */
+}
+
+/* Alternative solution - target the section element directly */
+section.hero-section {
+    min-height: 60vh !important;
+    height: 60vh !important;
+    max-height: 700px !important;
+}
+
+/* Slideshow */
+.hero-slideshow {
+    position: absolute;
+    /* Change back to absolute for proper layering */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* This will now match the reduced hero-section height */
+    overflow: hidden;
+    /* Remove margin that was causing spacing issues */
+}
+
+.hero-slideshow .slides {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-slideshow .slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    /* Faster transition */
+}
+
+.hero-slideshow .slide.active {
+    opacity: 1;
+}
+
+.hero-slideshow .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    /* Dark overlay for better text visibility */
+}
+
+/* Additional styles for text visibility */
+.text-white {
+    color: white !important;
+}
+
+/* Testimonials */
+.card {
+    border: none;
+    border-radius: 12px;
+    background-color: #f8f9fa;
+    /* Light background for contrast */
+}
+
+.card-body {
+    padding: 20px;
+}
+
+.card h6 {
+    font-weight: bold;
+}
+
+.card p {
+    font-style: italic;
+}
+
+/* Stats Cards */
+.stat-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Slideshow */
+.why-csr-slideshow {
+    position: relative;
+    overflow: hidden;
+    height: 400px;
+    /* Adjust height as needed */
+}
+
+.why-csr-slideshow .slides {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.why-csr-slideshow .slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: opacity 0.5s ease-in-out;
+    /* Faster transition */
+}
+
+.why-csr-slideshow .slide.active {
+    opacity: 1;
+}
+
+.why-csr-slideshow .overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    /* Dark overlay for better text visibility */
+}
+
+/* Trusted Partners Section */
+.partner-carousel {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.partners {
+    display: flex;
+    overflow: hidden;
+    width: 80%;
+}
+
+.partner-item {
+    min-width: 150px;
+    margin: 0 10px;
+    transition: transform 0.3s;
+}
+
+.partner-item img {
+    max-width: 100%;
+    height: auto;
+    transition: transform 0.3s;
+}
+
+.partner-item img:hover {
+    transform: scale(1.1);
+}
+
+#prevPartner,
+#nextPartner {
+    background: none;
+    border: none;
+    font-size: 2rem;
+    cursor: pointer;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+}
+
+#prevPartner {
+    left: 0;
+}
+
+#nextPartner {
+    right: 0;
+}
+
+/* Animations */
+[data-aos] {
+    pointer-events: none;
+}
+
+[data-aos].aos-animate {
+    pointer-events: auto;
+}
+
+.partner-logo {
+    width: 120px;
+    height: auto;
+    margin: 15px;
+    transition: transform 0.3s ease-in-out;
+}
+
+.partner-logo:hover {
+    transform: scale(1.1);
+}
+
+.carousel-control-prev-icon,
+.carousel-control-next-icon {
+    background-color: rgba(0, 0, 0, 0.5);
+    border-radius: 50%;
+    padding: 10px;
+}
+
+/* Custom Navigation Bar */
+.navbar-custom {
+    background-color: #FFFFFF;
+    border-radius: 9999px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    width: 90%;
+    /* Change from max-width to width for force sizing */
+    margin: 20px auto;
+    padding: 10px 20px;
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+}
+
+/* Remove container constraints completely */
+.navbar-custom .container {
+    max-width: 100% !important;
+    /* Force override Bootstrap constraints */
+    width: 100%;
+    padding: 0;
+    display: flex;
+    /* Use flexbox for proper alignment */
+    align-items: center;
+    justify-content: space-between;
+    /* Distribute items: left and right */
+}
+
+/* Brand positioning - Left side */
+.navbar-custom .navbar-brand {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #007BFF;
+    margin-right: 0;
+    /* Remove auto margin */
+    flex-shrink: 0;
+    /* Prevent shrinking */
+}
+
+/* Navigation items - Right side */
+.navbar-custom .navbar-nav {
+    margin-left: auto;
+    /* Push to right side */
+    flex-direction: row;
+    /* Ensure horizontal layout */
+    align-items: center;
+}
+
+/* Navigation items spacing */
+.navbar-custom .nav-item {
+    margin-left: 1rem;
+    /* Add spacing between items */
+}
+
+/* Navbar links */
+.navbar-custom .nav-link {
+    color: #333333;
+    font-weight: 500;
+    transition: color 0.3s ease;
+    padding: 0.5rem 1rem;
+    /* Add proper padding */
+}
+
+.navbar-custom .nav-link:hover {
+    color: #007BFF;
+}
+
+/* Register button styling */
+.navbar-custom .btn-success {
+    border-radius: 9999px;
+    padding: 8px 20px;
+    font-weight: 600;
+    margin-left: 0.5rem;
+    /* Add margin from other nav items */
+}
+
+.navbar-custom .btn-success:hover {
+    background-color: #0056b3;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+    .navbar-custom {
+        width: 95%;
+        /* Slightly wider on mobile */
+        margin: 10px auto;
+        padding: 8px 15px;
+    }
+
+    .navbar-custom .container {
+        flex-direction: column;
+        /* Stack on mobile */
+    }
+
+    .navbar-custom .navbar-nav {
+        margin-left: 0;
+        /* Reset margin on mobile */
+        width: 100%;
+        justify-content: center;
+    }
+
+    .navbar-custom .nav-item {
+        margin: 0.25rem;
+        /* Reduce spacing on mobile */
+    }
+
+    .hero-section.min-vh-100,
+    section.hero-section {
+        height: 50vh !important;
+        min-height: 400px !important;
+        margin-bottom: 30px;
+        /* Reduce mobile bottom margin */
+    }
+
+    .stats-section {
+        padding: 15px 0 30px 0;
+        /* Reduce mobile padding */
+    }
+}
+
+/* Ensure navbar toggler works properly */
+.navbar-custom .navbar-toggler {
+    border: none;
+    margin-left: auto;
+    /* Push toggler to right on mobile */
+}
+
+.navbar-custom .navbar-toggler-icon {
+    background-color: #007BFF;
+    border-radius: 50%;
+    width: 30px;
+    height: 30px;
+}
+
+/* Fix collapsed navbar on mobile */
+.navbar-custom .navbar-collapse {
+    width: 100%;
+}
+
+/* Mobile responsive adjustments for hero section */
+@media (max-width: 768px) {
+    .hero-section {
+        height: 50vh;
+        /* Smaller height on mobile */
+        min-height: 400px;
+        /* Reduced minimum height for mobile */
+        margin-bottom: 30px;
+        /* Reduce mobile bottom margin */
+    }
+}
+
+@media (max-width: 576px) {
+    .hero-section {
+        height: 45vh;
+        /* Even smaller on very small screens */
+        min-height: 350px;
+        margin-bottom: 20px;
+        /* Further reduce on very small screens */
+    }
+
+    .hero-section.min-vh-100,
+    section.hero-section {
+        height: 45vh !important;
+        min-height: 350px !important;
+        margin-bottom: 20px;
+        /* Update the override rule too */
+    }
+
+    .stats-section {
+        padding: 10px 0 25px 0;
+        /* Further reduce mobile padding */
+    }
+}
+
+/* Statistics Section */
+.stats-section {
+    padding: 20px 0 40px 0;
+    /* Reduce top padding from 40px to 20px */
+    background-color: transparent;
+    /* Let the page background show through */
+}
+
+/* Statistics Container */
+.stats-container {
+    background-color: #F8F9FA;
+    /* Very light grey background */
+    border-radius: 24px;
+    /* Prominently rounded corners */
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    /* Subtle soft shadow */
+    padding: 40px 60px;
+    /* Generous internal padding */
+    display: flex;
+    /* Use flexbox for layout */
+    justify-content: space-evenly;
+    /* Distribute items evenly */
+    align-items: center;
+    max-width: 1200px;
+    /* Limit maximum width */
+    margin: 0 auto;
+    /* Center the container */
+}
+
+/* Individual Statistic Item */
+.stat-item {
+    text-align: center;
+    /* Center-align text */
+    flex: 1;
+    /* Equal width for all items */
+}
+
+/* Statistic Number (Top Line) */
+.stat-number {
+    font-size: 3rem;
+    /* Large font size */
+    font-weight: bold;
+    /* Bold font weight */
+    color: #64748B;
+    /* Muted slate-blue color */
+    line-height: 1.2;
+    margin-bottom: 8px;
+    /* Space between number and label */
+}
+
+/* Statistic Label (Bottom Line) */
+.stat-label {
+    font-size: 1rem;
+    /* Smaller font size */
+    font-weight: normal;
+    /* Normal font weight */
+    color: #4A4A4A;
+    /* Dark grey color */
+    line-height: 1.4;
+}
+
+/* Mobile Responsive Design */
+@media (max-width: 768px) {
+    .stats-container {
+        padding: 30px 20px;
+        /* Reduced padding on mobile */
+        flex-direction: column;
+        /* Stack items vertically on mobile */
+        gap: 30px;
+        /* Add space between stacked items */
+    }
+
+    .stat-number {
+        font-size: 2.5rem;
+        /* Slightly smaller on mobile */
+    }
+
+    .stat-label {
+        font-size: 0.9rem;
+        /* Slightly smaller on mobile */
+    }
+}
+
+@media (max-width: 576px) {
+    .stats-section {
+        padding: 10px 0 25px 0;
+        /* Further reduce mobile padding */
+    }
+
+    .stats-container {
+        padding: 25px 15px;
+        /* Further reduced padding */
+        margin: 0 15px;
+        /* Add side margins on very small screens */
+    }
+
+    .stat-number {
+        font-size: 2rem;
+        /* Even smaller on very small screens */
+    }
+}
